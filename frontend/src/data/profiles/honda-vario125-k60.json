@@ -1,0 +1,197 @@
+{
+  "brand": "Honda",
+  "id": "honda-vario125-k60",
+  "model": "Vario 125 eSP K60",
+  "notes": "Nilai awal untuk rule engine. Cocokkan lagi dengan service manual unit yang ditangani sebelum vonis komponen.",
+  "protocol": "Honda PGM-FI K-Line (Keihin)",
+  "thresholds": {
+    "batteryOffMax": 12.8,
+    "batteryOffMin": 12.4,
+    "batteryOnMax": 14.8,
+    "batteryOnMin": 13.5,
+    "ectDanger": 110,
+    "ectWarn": 100,
+    "fuelPressureKpa": "294 kPa (sekitar 2,94 bar)",
+    "injectorIdleMax": 3.4,
+    "injectorIdleMin": 1.8,
+    "mapIdleMax": 45,
+    "mapIdleMin": 25,
+    "o2LeanMax": 0.2,
+    "o2RichMin": 0.8,
+    "tpsClosedVoltMax": 0.6,
+    "tpsClosedVoltMin": 0.4,
+    "tpsOpenVoltMin": 4.2
+  },
+  "year": "2015-2018",
+  "supportedParams": [
+    "rpm",
+    "tpsVolt",
+    "tpsDeg",
+    "ect",
+    "iat",
+    "mapKpa",
+    "battery",
+    "o2",
+    "injectorMs",
+    "ignitionDeg",
+    "speedKmh",
+    "iacvStatus"
+  ],
+  "golden": {
+    "rpm": 1700,
+    "tpsVolt": 0.5,
+    "ect": 88,
+    "iat": 34,
+    "mapKpa": 33,
+    "battery": 14.2,
+    "o2": 0.45,
+    "injectorMs": 2.5,
+    "ignitionDeg": 12,
+    "speedKmh": 0
+  },
+  "specRules": [
+    {
+      "parameter_key": "rpm",
+      "measurement_type": "live_dlc",
+      "operating_condition": "idle_warm",
+      "normal_min": 1600,
+      "normal_max": 1800,
+      "unit": "rpm",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Honda Vario 125 PGM-FI, putaran langsam."
+    },
+    {
+      "parameter_key": "ignition_advance_deg",
+      "measurement_type": "live_dlc",
+      "operating_condition": "idle_warm",
+      "normal_min": 10,
+      "normal_max": 14,
+      "unit": "deg BTDC",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Vario 125, timing sekitar 12 deg BTDC."
+    },
+    {
+      "parameter_key": "battery_v",
+      "measurement_type": "live_dlc",
+      "operating_condition": "koeo",
+      "normal_min": 13.0,
+      "normal_max": 13.2,
+      "unit": "V",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Vario 125, penuh 13,0-13,2 V, perlu charge di bawah 12,4 V.",
+      "warn_low": 12.4
+    },
+    {
+      "parameter_key": "tp_ref_volt",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "koeo",
+      "normal_min": 4.75,
+      "normal_max": 5.25,
+      "unit": "V",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Vario 125 LED 2019, verifikasi kode tahun unit."
+    },
+    {
+      "parameter_key": "fuel_pressure_kpa",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "idle_warm",
+      "normal_min": 294,
+      "normal_max": 294,
+      "unit": "kPa",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Vario 125, target 294 kPa."
+    },
+    {
+      "parameter_key": "fuel_flow_cm3_10s",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "static_component",
+      "normal_min": 98,
+      "normal_max": null,
+      "unit": "cm3/10s",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Vario 125, min 98 cm3/10 detik pada 12 V."
+    },
+    {
+      "parameter_key": "injector_ohm",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "static_component",
+      "normal_min": 11,
+      "normal_max": 13,
+      "unit": "ohm",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Vario 125 pada 24 C."
+    },
+    {
+      "parameter_key": "ect_ohm_40c",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "static_component",
+      "normal_min": 1.0,
+      "normal_max": 1.3,
+      "unit": "kOhm",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Vario 125 pada 40 C."
+    },
+    {
+      "parameter_key": "ect_ohm_100c",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "static_component",
+      "normal_min": 0.1,
+      "normal_max": 0.2,
+      "unit": "kOhm",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Vario 125 pada 100 C."
+    },
+    {
+      "parameter_key": "tps_volt",
+      "measurement_type": "live_dlc",
+      "operating_condition": "koeo",
+      "normal_min": 0.4,
+      "normal_max": 0.5,
+      "unit": "V",
+      "source_status": "ESTIMASI_AWAL",
+      "source_note": "Rujukan umum Honda, gas tertutup. Verifikasi BPR unit terkait."
+    },
+    {
+      "parameter_key": "battery_v",
+      "measurement_type": "live_dlc",
+      "operating_condition": "charging_5000",
+      "normal_min": 14.0,
+      "normal_max": 15.0,
+      "unit": "V",
+      "source_status": "ESTIMASI_AWAL",
+      "source_note": "Kisaran umum Honda, batas atas pemeriksaan umum di bawah 15,5 V.",
+      "warn_high": 15.5
+    },
+    {
+      "parameter_key": "injector_ms",
+      "measurement_type": "live_dlc",
+      "operating_condition": "idle_warm",
+      "normal_min": 1.8,
+      "normal_max": 3.4,
+      "unit": "ms",
+      "source_status": "ESTIMASI_AWAL",
+      "source_note": "Tidak ada angka resmi BPR di seed ini, estimasi bengkel."
+    },
+    {
+      "parameter_key": "o2_volt",
+      "measurement_type": "live_dlc",
+      "operating_condition": "idle_warm",
+      "normal_min": 0.15,
+      "normal_max": 0.85,
+      "unit": "V",
+      "source_status": "ESTIMASI_AWAL",
+      "source_note": "Ayunan narrowband umum, bukan angka pabrikan resmi."
+    },
+    {
+      "parameter_key": "battery_v",
+      "measurement_type": "live_dlc",
+      "operating_condition": "cranking",
+      "normal_min": 9.6,
+      "normal_max": 13.0,
+      "unit": "V",
+      "source_status": "ESTIMASI_AWAL",
+      "source_note": "Batas cranking drop umum bengkel, verifikasi per model."
+    }
+  ],
+  "engineCode": "K60"
+}

@@ -1,0 +1,10 @@
+{
+	# Browser tidak mengirim nama server saat alamatnya IP, jadi sertifikat ini yang dipakai.
+	default_sni {$LEDY_HOST}
+	auto_https disable_redirects
+}
+
+https://{$LEDY_HOST} {
+	tls internal
+	reverse_proxy frontend:80
+}

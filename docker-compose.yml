@@ -1,0 +1,76 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: ledy-motor-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ledy_motor}
+      POSTGRES_USER: ${POSTGRES_USER:-ledy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ledy_local_password}
+    volumes:
+      - ledy_db_data:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ledy} -d ${POSTGRES_DB:-ledy_motor}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build:
+      context: ./backend
+    container_name: ledy-motor-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ledy}:${POSTGRES_PASSWORD:-ledy_local_password}@db:5432/${POSTGRES_DB:-ledy_motor}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: ledy-motor-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  # HTTPS untuk HP (Bluetooth, dikte, pasang aplikasi). Nyalakan dengan:
+  #   docker compose --profile https up -d --build
+  https:
+    image: caddy:2-alpine
+    container_name: ledy-motor-https
+    restart: unless-stopped
+    profiles: ["https"]
+    environment:
+      LEDY_HOST: ${LEDY_HOST:-localhost}
+    ports:
+      - "${HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ledy_caddy_data:/data
+    depends_on:
+      - frontend
+
+volumes:
+  ledy_db_data:
+  ledy_caddy_data:

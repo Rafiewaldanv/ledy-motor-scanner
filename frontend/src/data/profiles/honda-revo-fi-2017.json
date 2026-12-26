@@ -1,0 +1,124 @@
+{
+  "brand": "Honda",
+  "id": "honda-revo-fi-2017",
+  "model": "Revo FI",
+  "notes": "Profil pembanding standar antar motor. Idle resmi 1300-1500 rpm, berbeda dari BeAT dan Vario.",
+  "protocol": "Honda PGM-FI K-Line (Keihin)",
+  "thresholds": {
+    "batteryOffMax": 12.8,
+    "batteryOffMin": 12.4,
+    "batteryOnMax": 14.8,
+    "batteryOnMin": 13.5,
+    "ectDanger": 115,
+    "ectWarn": 105,
+    "fuelPressureKpa": "263-316 kPa",
+    "injectorIdleMax": 3.2,
+    "injectorIdleMin": 1.8,
+    "mapIdleMax": 45,
+    "mapIdleMin": 25,
+    "o2LeanMax": 0.2,
+    "o2RichMin": 0.8,
+    "tpsClosedVoltMax": 0.6,
+    "tpsClosedVoltMin": 0.4,
+    "tpsOpenVoltMin": 4.2
+  },
+  "year": "2017",
+  "supportedParams": [
+    "rpm",
+    "tpsVolt",
+    "tpsDeg",
+    "ect",
+    "iat",
+    "mapKpa",
+    "battery",
+    "o2",
+    "injectorMs",
+    "ignitionDeg",
+    "iacvStatus"
+  ],
+  "golden": {
+    "rpm": 1400,
+    "tpsVolt": 0.5,
+    "ect": 90,
+    "iat": 34,
+    "mapKpa": 33,
+    "battery": 14.1,
+    "o2": 0.45,
+    "injectorMs": 2.3,
+    "ignitionDeg": 12
+  },
+  "specRules": [
+    {
+      "parameter_key": "rpm",
+      "measurement_type": "live_dlc",
+      "operating_condition": "idle_warm",
+      "normal_min": 1300,
+      "normal_max": 1500,
+      "unit": "rpm",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Honda Revo FI 2017, putaran langsam."
+    },
+    {
+      "parameter_key": "fuel_pressure_kpa",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "idle_warm",
+      "normal_min": 263,
+      "normal_max": 316,
+      "unit": "kPa",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Revo FI 2017."
+    },
+    {
+      "parameter_key": "fuel_flow_cm3_10s",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "static_component",
+      "normal_min": 82,
+      "normal_max": null,
+      "unit": "cm3/10s",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Revo FI 2017, min 82 cm3/10 detik."
+    },
+    {
+      "parameter_key": "eot_ohm_20c",
+      "measurement_type": "manual_bpr",
+      "operating_condition": "static_component",
+      "normal_min": 2.5,
+      "normal_max": 2.8,
+      "unit": "kOhm",
+      "source_status": "RESMI_BPR",
+      "source_note": "BPR Revo FI 2017 pada 20 C."
+    },
+    {
+      "parameter_key": "tps_volt",
+      "measurement_type": "live_dlc",
+      "operating_condition": "koeo",
+      "normal_min": 0.4,
+      "normal_max": 0.5,
+      "unit": "V",
+      "source_status": "ESTIMASI_AWAL",
+      "source_note": "Rujukan umum Honda, gas tertutup. Verifikasi BPR unit terkait."
+    },
+    {
+      "parameter_key": "battery_v",
+      "measurement_type": "live_dlc",
+      "operating_condition": "charging_5000",
+      "normal_min": 14.0,
+      "normal_max": 15.0,
+      "unit": "V",
+      "source_status": "ESTIMASI_AWAL",
+      "source_note": "Kisaran umum Honda, batas atas pemeriksaan umum di bawah 15,5 V.",
+      "warn_high": 15.5
+    },
+    {
+      "parameter_key": "battery_v",
+      "measurement_type": "live_dlc",
+      "operating_condition": "cranking",
+      "normal_min": 9.6,
+      "normal_max": 13.0,
+      "unit": "V",
+      "source_status": "ESTIMASI_AWAL",
+      "source_note": "Batas cranking drop umum bengkel, verifikasi per model."
+    }
+  ],
+  "engineCode": "Revo FI 2017"
+}
